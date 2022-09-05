@@ -35,12 +35,12 @@ TCP client and server sockets are coded in _tcpacceptor_, _tcpconnector_, and _t
 
 ---
 # Linux Image and Services
-The DE10-Nano comes with a Anstrom linux distribution. A working image can be found at the [FOOT INFN sharepoint](https://istnazfisnucl.sharepoint.com/sites/FOOTMSD/Documenti%20condivisi/General/DAQ).
+The DE10-Nano comes with a Angstrom linux distribution. A working image can be found at the [FOOT INFN sharepoint](https://istnazfisnucl.sharepoint.com/sites/FOOTMSD/Documenti%20condivisi/General/DAQ).
 
 ## Flashing FPGA
 In the original image, in order to configure the FPGA with the gateware after boot, the `de10-nano-fpga-init.service` executes the script `/usr/bin/de10-nano-fpga-init.sh`. The service can be found in `/lib/systemd/system`.
 
-We customized the FPGA flashing by commenting out the execution of the `de10-nano-fpga-init.sh` script and by adding a dedicated service (in the `/etc/systemd/system/` folder). The name of the service is `firmwareload.service`, and depening on the image, it can launch either the `mount.sh` or the `flashGW.sh` script.
+We customized the FPGA flashing by commenting out the execution of the `de10-nano-fpga-init.sh` script and by adding a dedicated service (in the `/etc/systemd/system/` folder). The name of the service is `firmwareload.service`, and depending on the image, it can launch either the `mount.sh` or the `flashGW.sh` script.
 
 ## Running DAQ
 To run the DAQ, a user shall login via SSH to the desired DE10-Nano, go to the `~/BO/sw/` and run the script `dq.sh`. The script executes the `MainTDAQServer`, which logs and prints the status in the standard output.
